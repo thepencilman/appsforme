@@ -40,6 +40,10 @@ jobs:
         run: |
           mkdir -p _site
           cp -r tangent/site _site/tangent
+          # Pages deploys replace the whole site, so keep the tuner (deployed by tuner.yml) in it too.
+          mkdir -p _site/tuner
+          cp tuner/*.html tuner/*.css tuner/*.js tuner/*.webmanifest _site/tuner/
+          cp -r tuner/icons _site/tuner/icons
           echo '<!doctype html><meta http-equiv="refresh" content="0;url=tangent/"><a href="tangent/">Tangent</a>' > _site/index.html
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
